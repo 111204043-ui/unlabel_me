@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-ivory: #F5F1E9;
+    --bg-paper: #FAF7F0;
+    --bg-parchment: #EBE5D8;
+    --ink-primary: #2A2622;
+    --ink-secondary: #5C554E;
+    --ink-muted: #8A8177;
+    --hairline: rgba(42, 38, 34, 0.12);
+    --sage: #6D7D63;
+  }
+
+  html {
+    background-color: #F5F1E9;
+    color: #2A2622;
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #F5F1E9;
+    overflow-x: hidden;
+  }
+}
+
+.font-serif-editorial {
+  font-family: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+}
+
+.font-serif-zh {
+  font-family: "Noto Serif TC", "Cormorant Garamond", Georgia, serif;
+}
+
+.font-sans-clean {
+  font-family: "DM Sans", "Noto Serif TC", sans-serif;
+}
+
+/* Subtle organic archival paper texture overlay using pure SVG data URI */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Paper tag fiber surface */
+.paper-tag-surface {
+  background: linear-gradient(155deg, #FCF9F2 0%, #F2ECE0 60%, #EAE2D3 100%);
+  box-shadow:
+    0 4px 12px -2px rgba(42, 38, 34, 0.09),
+    0 1px 3px rgba(42, 38, 34, 0.06),
+    inset 0 0 0 1px rgba(42, 38, 34, 0.09);
+}
+
+.paper-tag-positive {
+  background: linear-gradient(160deg, #FDFBF7 0%, #F4EFE4 100%);
+  box-shadow:
+    0 6px 16px -4px rgba(42, 38, 34, 0.08),
+    0 1px 2px rgba(42, 38, 34, 0.05),
+    inset 0 0 0 1px rgba(109, 125, 99, 0.25);
+}
+
+/* Keyframes: Peeling and falling negative label */
+@keyframes peelAndFallLeft {
+  0% {
+    opacity: 1;
+    transform: perspective(600px) rotateX(0deg) rotateY(0deg) rotateZ(var(--start-rot, -3deg)) translate3d(0, 0, 0) scale(1);
+    filter: drop-shadow(0 3px 6px rgba(42, 38, 34, 0.1));
+  }
+  22% {
+    opacity: 1;
+    transform: perspective(600px) rotateX(18deg) rotateY(-22deg) rotateZ(-9deg) translate3d(-6px, -8px, 0) scale(1.03);
+    filter: drop-shadow(-4px 10px 12px rgba(42, 38, 34, 0.14));
+  }
+  55% {
+    opacity: 0.92;
+    transform: perspective(600px) rotateX(8deg) rotateY(14deg) rotateZ(-22deg) translate3d(-18px, 68px, 0) scale(0.95);
+    filter: drop-shadow(0 6px 8px rgba(42, 38, 34, 0.08));
+  }
+  85% {
+    opacity: 0.72;
+    transform: perspective(600px) rotateX(0deg) rotateY(-6deg) rotateZ(-14deg) translate3d(-14px, 145px, 0) scale(0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(600px) rotateX(0deg) rotateY(0deg) rotateZ(-12deg) translate3d(-12px, 175px, 0) scale(0.84);
+  }
+}
+
+@keyframes peelAndFallRight {
+  0% {
+    opacity: 1;
+    transform: perspective(600px) rotateX(0deg) rotateY(0deg) rotateZ(var(--start-rot, 3deg)) translate3d(0, 0, 0) scale(1);
+    filter: drop-shadow(0 3px 6px rgba(42, 38, 34, 0.1));
+  }
+  22% {
+    opacity: 1;
+    transform: perspective(600px) rotateX(18deg) rotateY(22deg) rotateZ(10deg) translate3d(6px, -8px, 0) scale(1.03);
+    filter: drop-shadow(4px 10px 12px rgba(42, 38, 34, 0.14));
+  }
+  55% {
+    opacity: 0.92;
+    transform: perspective(600px) rotateX(8deg) rotateY(-14deg) rotateZ(20deg) translate3d(18px, 68px, 0) scale(0.95);
+    filter: drop-shadow(0 6px 8px rgba(42, 38, 34, 0.08));
+  }
+  85% {
+    opacity: 0.72;
+    transform: perspective(600px) rotateX(0deg) rotateY(6deg) rotateZ(13deg) translate3d(14px, 145px, 0) scale(0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(600px) rotateX(0deg) rotateY(0deg) rotateZ(11deg) translate3d(12px, 175px, 0) scale(0.84);
+  }
+}
+
+.animate-peel-left {
+  animation: peelAndFallLeft 0.95s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+  pointer-events: none;
+}
+
+.animate-peel-right {
+  animation: peelAndFallRight 0.95s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+  pointer-events: none;
+}
+
+/* Fallen label settling gently on the ground */
+@keyframes settleOnGround {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0) rotate(var(--ground-rot, -6deg)) scale(0.95);
+  }
+  100% {
+    opacity: 0.78;
+    transform: translate3d(0, 0, 0) rotate(var(--ground-rot, -6deg)) scale(1);
+  }
+}
+
+.animate-settle-ground {
+  animation: settleOnGround 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hanging positive tag gentle breeze sway */
+@keyframes tagRevealAndSway {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) rotate(-3deg) scale(0.92);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(0) rotate(2.2deg) scale(1);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(0) rotate(-1.2deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(-1.4deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+.animate-positive-tag {
+  transform-origin: top center;
+  animation:
+    tagRevealAndSway 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    gentleSway 5.5s ease-in-out 0.9s infinite;
+}
+
+/* Subtle blooming aura & living botanical breath */
+@keyframes bloomBreath {
+  0%, 100% {
+    transform: translateY(0) rotate(-0.5deg) scale(1);
+  }
+  50% {
+    transform: translateY(-2.5px) rotate(0.6deg) scale(1.018);
+  }
+}
+
+.animate-bloom-breath {
+  transform-box: fill-box;
+  transform-origin: 50% 88%;
+  animation: bloomBreath 6.2s ease-in-out 1.5s infinite;
+}
+
+@keyframes gentleBloomSwell {
+  0% {
+    transform: scale(0.95);
+  }
+  55% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-bloom-swell {
+  transform-box: fill-box;
+  transform-origin: 50% 78%;
+  animation: gentleBloomSwell 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes bloomBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  45% {
+    opacity: 0.6;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0.72;
+    transform: scale(1.12);
+  }
+}
+
+.animate-bloom-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bloomBurst 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeInSlow {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-slow {
+  animation: fadeInSlow 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-peel-left,
+  .animate-peel-right,
+  .animate-settle-ground,
+  .animate-positive-tag,
+  .animate-bloom-breath,
+  .animate-bloom-swell,
+  .animate-bloom-halo,
+  .animate-fade-in-slow {
+    animation: none !important;
+  }
+  .botanical-part {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Botanical SVG smooth 1.5s organic state transitions */
+.botanical-part {
+  transform-box: fill-box;
+  transition:
+    transform 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+    rotate 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.5s ease;
+}
+
+/* Organic staggered choreography during unfolding */
+.bloom-delay-1 {
+  transition-delay: 80ms;
+}
+
+.bloom-delay-2 {
+  transition-delay: 160ms;
+}
+
+.bloom-delay-3 {
+  transition-delay: 260ms;
+}
+
+.bloom-delay-4 {
+  transition-delay: 360ms;
+}
+
+.flower-state-wilted {
+  filter: saturate(0.55) brightness(0.95);
+}
+
+.flower-state-stirring {
+  filter: saturate(0.78) brightness(0.98);
+}
+
+.flower-state-blooming {
+  filter: saturate(1.04) brightness(1.02);
+}
+
+/* Hanging twine gentle curve */
+.tag-thread-line {
+  stroke-dasharray: 2 2;
+}
+
